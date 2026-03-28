@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrustCart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+body{
+ background: linear-gradient(135deg,#020617,#0f172a);
+ color:#fff;
+ overflow-x:hidden;
+ cursor:none;
+}
+
+/* CURSOR TRAIL */
+.trail{
+ position:fixed;width:8px;height:8px;background:#22C55E;
+ border-radius:50%;pointer-events:none;
+ box-shadow:0 0 15px #22C55E;
+ animation:fade 0.7s linear forwards;
+}
+@keyframes fade{to{opacity:0;transform:scale(0.3)}}
+
+/* FIX CURSOR */
+input,textarea,button,a{cursor:pointer}
+
+/* NAVBAR */
+.navbar{
+ position:fixed;width:100%;top:0;
+ display:flex;justify-content:space-between;
+ padding:15px 40px;
+ background:rgba(0,0,0,0.5);
+ backdrop-filter:blur(10px);
+}
+.navbar a{color:#fff;text-decoration:none;margin:0 10px}
+
+/* HERO */
+.hero{
+ height:100vh;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;text-align:center;
+}
+.hero h1{
+ font-size:48px;
+ background:linear-gradient(90deg,#22C55E,#4ade80);
+ -webkit-background-clip:text;color:transparent;
+}
+.hero p{opacity:0.8;margin-top:10px}
+
+.btn{
+ margin-top:20px;padding:12px 30px;
+ border:none;border-radius:30px;
+ background:#22C55E;color:#fff;
+ box-shadow:0 0 20px #22C55E;
+ transition:0.2s;
+}
+.btn:active{transform:scale(0.9)}
+
+/* SECTION */
+.section{padding:80px 20px;text-align:center}
+.grid{display:flex;flex-wrap:wrap;justify-content:center}
+
+/* CARD */
+.card{
+ width:260px;margin:15px;padding:20px;
+ background:rgba(255,255,255,0.05);
+ border-radius:12px;
+ transition:0.3s;
+}
+.card:hover{
+ transform:translateY(-10px);
+ box-shadow:0 0 30px #22C55E;
+}
+
+/* FORM */
+.form input,.form textarea{
+ width:260px;padding:10px;margin:5px;
+ border:none;border-radius:6px;
+}
+.form button{
+ padding:10px 25px;border:none;border-radius:20px;
+ background:#22C55E;color:#fff;
+}
+
+/* CONTACT PAGE */
+#contactPage{
+ display:none;position:fixed;inset:0;
+ background:#020617;z-index:2000;
+ flex-direction:column;justify-content:center;align-items:center;
+}
+.contact-btn{
+ display:flex;align-items:center;gap:10px;
+ margin:10px;padding:12px 25px;
+ background:#1e293b;border-radius:10px;
+ color:#fff;text-decoration:none;
+}
+
+/* DASHBOARD */
+#dashboard{
+ display:none;
+ padding:20px;
+}
+.order{
+ background:#111;
+ padding:10px;
+ margin:10px;
+ border-radius:8px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+ .hero h1{font-size:32px}
+ .card{width:90%}
+}
+
+.footer{text-align:center;padding:20px}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+ <b>TrustCart</b>
+ <div>
+  <a href="#services">Services</a>
+  <a href="#pricing">Pricing</a>
+ </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+ <h1>Build Trust. Build Power.</h1>
+ <p>Premium websites & apps for your business</p>
+ <button class="btn" onclick="openContact()">Start with Builder</button>
+</div>
+
+<!-- SERVICES -->
+<div class="section" id="services">
+ <h2>Our Services</h2>
+ <div class="grid">
+  <div class="card">Website Development</div>
+  <div class="card">App Development</div>
+  <div class="card">UI/UX Design</div>
+ </div>
+</div>
+
+<!-- PRICING -->
+<div class="section" id="pricing">
+ <h2>Pricing</h2>
+ <div class="grid">
+
+  <div class="card">
+   <h3>Basic ₹800</h3>
+   95% Ownership<br><br>
+   <a href="https://wa.me/917987944176?text=Hi I want Basic Plan ₹800">
+    <button class="btn">DM to Buy</button>
+   </a>
+  </div>
+
+  <div class="card">
+   <h3>Premium ₹2000</h3>
+   Full Control<br><br>
+   <a href="https://wa.me/917987944176?text=Hi I want Premium Plan ₹2000">
+    <button class="btn">DM to Buy</button>
+   </a>
+  </div>
+
+ </div>
+</div>
+
+<!-- FORM -->
+<div class="section">
+ <h2>Start Project</h2>
+ <div class="form">
+  <input id="name" placeholder="Name"><br>
+  <input id="business" placeholder="Business"><br>
+  <textarea id="details" placeholder="Details"></textarea><br>
+  <button onclick="submitProject()">Submit</button>
+ </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contactPage">
+ <h2>Contact Builder</h2>
+ <a href="https://www.instagram.com/trustcart.cu" class="contact-btn">Instagram</a>
+ <a href="https://wa.me/917987944176" class="contact-btn">WhatsApp</a>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+ <h2>Client Dashboard</h2>
+ <div id="orders"></div>
+</div>
+
+<div class="footer">© 2026 TrustCart</div>
+
+<script>
+// CURSOR
+document.addEventListener("mousemove",e=>{
+ let d=document.createElement("div");
+ d.className="trail";
+ d.style.left=e.clientX+"px";
+ d.style.top=e.clientY+"px";
+ document.body.appendChild(d);
+ setTimeout(()=>d.remove(),700);
+});
+
+// CONTACT
+function openContact(){
+ document.getElementById("contactPage").style.display="flex";
+}
+
+// FORM
+function submitProject(){
+ let name=document.getElementById("name").value;
+ let business=document.getElementById("business").value;
+ let details=document.getElementById("details").value;
+
+ let data=JSON.parse(localStorage.getItem("orders")||"[]");
+ data.push({name,business,details});
+ localStorage.setItem("orders",JSON.stringify(data));
+
+ let msg=`Name:${name}%0ABusiness:${business}%0ADetails:${details}`;
+ window.open("https://wa.me/917987944176?text="+msg);
+}
+
+// DASHBOARD
+document.addEventListener("keydown",e=>{
+ if(e.key==="D"){
+  document.getElementById("dashboard").style.display="block";
+  let data=JSON.parse(localStorage.getItem("orders")||"[]");
+  let html="";
+  data.forEach(o=>{
+   html+=`<div class='order'>${o.name} - ${o.business}<br>${o.details}</div>`;
+  });
+  document.getElementById("orders").innerHTML=html;
+ }
+});
+</script>
+
+</body>
+</html>
